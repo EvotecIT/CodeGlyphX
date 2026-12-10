@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <PackageVersion>3.2.0</PackageVersion>
     <TargetFrameworks Condition="'$(PublishAot)' != 'true'">netstandard2.0;net472;net8.0;net10.0</TargetFrameworks>
     <TargetFrameworks Condition="'$(PublishAot)' == 'true'">net8.0;net10.0</TargetFrameworks>
     <Title>CodeGlyphX</Title>
@@ -14,7 +15,7 @@
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <PackageIcon>codeglyphx-qr-icon.png</PackageIcon>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <VersionPrefix>3.1.0</VersionPrefix>
+    <VersionPrefix>3.2.0</VersionPrefix>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
