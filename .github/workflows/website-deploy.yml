@@ -28,7 +28,7 @@ jobs:
       actions: write
       contents: read
       packages: read
-    uses: EvotecIT/PSPublishModule/.github/workflows/powerforge-website-run.yml@c74dd1d9e69c9300995fc303945fa4cf6cfd558f
+    uses: EvotecIT/PSPublishModule/.github/workflows/powerforge-website-run.yml@3d4137b6b6346ba74c1d7776b666c66a1d40efcf
     with:
       website_root: Website
       pipeline_config: Website/pipeline.json
@@ -39,7 +39,7 @@ jobs:
       upload_pages_artifact: true
       pages_artifact_path: Website/_site
       powerforge_repository: EvotecIT/PSPublishModule
-      powerforge_ref: c74dd1d9e69c9300995fc303945fa4cf6cfd558f
+      powerforge_ref: 3d4137b6b6346ba74c1d7776b666c66a1d40efcf
       report_artifact_name: codeglyphx-website-deploy-reports
     secrets:
       indexnow_key: ${{ secrets.INDEXNOW_KEY }}
@@ -73,7 +73,7 @@ jobs:
           ref: ${{ needs.build.outputs.source_sha }}
 
       - name: Apply managed Cloudflare site policy and purge the deployed hostname
-        uses: EvotecIT/PSPublishModule/.github/actions/powerforge-cloudflare-site-policy@c74dd1d9e69c9300995fc303945fa4cf6cfd558f
+        uses: EvotecIT/PSPublishModule/.github/actions/powerforge-cloudflare-site-policy@3d4137b6b6346ba74c1d7776b666c66a1d40efcf
         with:
           site-config: Website/site.json
           checkout-caller: "false"

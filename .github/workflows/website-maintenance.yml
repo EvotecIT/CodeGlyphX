@@ -16,12 +16,12 @@ concurrency:
 
 jobs:
   website-maintenance:
-    uses: EvotecIT/PSPublishModule/.github/workflows/powerforge-website-maintenance.yml@c74dd1d9e69c9300995fc303945fa4cf6cfd558f
+    uses: EvotecIT/PSPublishModule/.github/workflows/powerforge-website-maintenance.yml@3d4137b6b6346ba74c1d7776b666c66a1d40efcf
     with:
       website_root: Website
       pipeline_config: Website/pipeline.maintenance.json
       engine_mode: source
       runner_labels_json: ${{ github.event.repository.private && '["self-hosted","linux"]' || '["ubuntu-latest"]' }}
       powerforge_repository: EvotecIT/PSPublishModule
-      powerforge_ref: c74dd1d9e69c9300995fc303945fa4cf6cfd558f
+      powerforge_ref: 3d4137b6b6346ba74c1d7776b666c66a1d40efcf
       report_artifact_name: powerforge-website-maintenance-reports
