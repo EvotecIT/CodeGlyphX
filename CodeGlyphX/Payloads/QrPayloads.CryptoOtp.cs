@@ -85,7 +85,7 @@ public static partial class QrPayloads {
         const double maxExactAmount = 90_071_992.54740991d;
         const decimal smallestUnit = 0.00000001m;
         var exact = amount > 0d && amount <= maxExactAmount
-            ? ParseShortestText(amount, 17, text => double.Parse(text, NumberStyles.Float, CultureInfo.InvariantCulture).Equals(amount))
+            ? ParseShortestText(amount, amount, 17, text => double.Parse(text, NumberStyles.Float, CultureInfo.InvariantCulture))
             : 0m;
         if (exact < smallestUnit) {
             throw new ArgumentOutOfRangeException(nameof(amount), "Amount must be at least 0.00000001 and within the coin supply.");
@@ -96,7 +96,7 @@ public static partial class QrPayloads {
     private static decimal MoneroAmountFromSingle(float amount) {
         const decimal smallestUnit = 0.000000000001m;
         var exact = amount > 0f && amount <= (float)MaxMoneroAmount
-            ? ParseShortestText(amount, 9, text => float.Parse(text, NumberStyles.Float, CultureInfo.InvariantCulture).Equals(amount))
+            ? ParseShortestText(amount, amount, 9, text => float.Parse(text, NumberStyles.Float, CultureInfo.InvariantCulture))
             : 0m;
         if (exact < smallestUnit) {
             throw new ArgumentOutOfRangeException(nameof(amount), "Amount must be at least 0.000000000001 and within the Monero range.");
@@ -105,11 +105,12 @@ public static partial class QrPayloads {
     }
 
     // The "R" format is not the shortest text on .NET Framework, so search for the digits the caller wrote.
-    private static decimal ParseShortestText(IFormattable value, int maxDigits, Func<string, bool> roundTrips) {
+    private static decimal ParseShortestText(IFormattable value, double widened, int maxDigits, Func<string, double> parse) {
+        var expectedBits = BitConverter.DoubleToInt64Bits(widened);
         var text = string.Empty;
         for (var digits = 1; digits <= maxDigits; digits++) {
             text = value.ToString("G" + digits.ToString(CultureInfo.InvariantCulture), CultureInfo.InvariantCulture);
-            if (roundTrips(text)) break;
+            if (BitConverter.DoubleToInt64Bits(parse(text)) == expectedBits) break;
         }
         return decimal.Parse(text, NumberStyles.Float, CultureInfo.InvariantCulture);
     }
