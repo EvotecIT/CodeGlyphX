@@ -1039,7 +1039,15 @@ public static class QrPayloadParser {
                 if (string.IsNullOrWhiteSpace(crypto.Address)) validation.Add("Crypto address is missing.");
                 if (crypto.Amount.HasValue && crypto.Amount.Value <= 0m) validation.Add("Crypto amount must be positive.");
                 if (crypto.AmountRaw.HasValue && crypto.AmountRaw.Value.Sign <= 0) validation.Add("Crypto amount must be positive.");
-                if (crypto.Scheme == "nano" && !QrPayloads.IsValidNanoAddress(crypto.Address)) validation.Add("Nano address is invalid.");
+                if (crypto.Scheme == "nano") {
+                    if (!QrPayloads.IsValidNanoAddress(crypto.Address)) validation.Add("Nano address is invalid.");
+                    // a supplied amount must be a whole number of raw from 1 to 2^128 - 1
+                    if (crypto.AmountRaw.HasValue) {
+                        if (crypto.AmountRaw.Value > QrPayloads.MaxNanoAmountRaw) validation.Add("Nano amount is out of range.");
+                    } else if (crypto.Parameters.ContainsKey("amount")) {
+                        validation.Add("Nano amount is invalid.");
+                    }
+                }
                 break;
             case QrPayloadType.EmvCoMerchant:
                 if (!parsed.TryGet<QrParsedData.EmvCoMerchant>(out var emv)) break;

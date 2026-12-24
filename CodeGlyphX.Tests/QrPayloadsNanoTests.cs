@@ -93,6 +93,30 @@ public sealed class QrPayloadsNanoTests {
         Assert.Contains("Nano address is invalid.", validation.Errors);
     }
 
+    [Theory]
+    [InlineData("-1", "Nano amount is invalid.")]
+    [InlineData("", "Nano amount is invalid.")]
+    [InlineData("abc", "Nano amount is invalid.")]
+    [InlineData("1.5", "Nano amount is invalid.")]
+    [InlineData("0", "Crypto amount must be positive.")]
+    [InlineData("340282366920938463463374607431768211456", "Nano amount is out of range.")]
+    public void Nano_StrictValidationRejectsABadAmount(string amount, string error) {
+        Assert.True(QrPayloadParser.TryParse("nano:" + Genesis + "?amount=" + amount, out var parsed));
+        var validation = QrPayloadParser.Validate(parsed);
+        Assert.False(validation.IsValid);
+        Assert.Contains(error, validation.Errors);
+    }
+
+    [Theory]
+    [InlineData("nano:nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3")]
+    [InlineData("nano:nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3?amount=1")]
+    [InlineData("nano:nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3?amount=340282366920938463463374607431768211455")]
+    public void Nano_StrictValidationAcceptsValidAmounts(string raw) {
+        Assert.True(QrPayloadParser.TryParse(raw, out var parsed));
+        var validation = QrPayloadParser.Validate(parsed);
+        Assert.True(validation.IsValid, string.Join("; ", validation.Errors));
+    }
+
     [Fact]
     public void OtherSchemesKeepTheDecimalAmount() {
         Assert.True(QrPayloadParser.TryParse("bitcoin:1BoatSLRHtKNngkdXEeobR76b53LETtpyT?amount=0.5", out var parsed));

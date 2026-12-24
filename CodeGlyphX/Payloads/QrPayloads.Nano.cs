@@ -7,7 +7,7 @@ namespace CodeGlyphX.Payloads;
 
 public static partial class QrPayloads {
     // Amounts are 128-bit unsigned counts of raw (1 XNO = 10^30 raw).
-    private static readonly BigInteger MaxNanoAmountRaw = (BigInteger.One << 128) - 1;
+    internal static readonly BigInteger MaxNanoAmountRaw = (BigInteger.One << 128) - 1;
 
     /// <summary>
     /// Builds a Nano (XNO) payment request URI payload: <c>nano:&lt;address&gt;?amount=&lt;raw&gt;&amp;label=...&amp;message=...</c>.
