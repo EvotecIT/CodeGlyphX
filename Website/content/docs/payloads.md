@@ -79,9 +79,12 @@ QR.Save(QrPayloads.BitcoinLike(
 
 // Pass Monero amounts as decimal to keep all twelve decimal places
 QR.Save(QrPayloads.Monero(moneroAddress, 1.25m, recipientName: "Example"), "monero.png");
+
+// Nano (XNO) amounts are integers in raw units: 1 XNO = 10^30 raw
+QR.Save(QrPayloads.Nano(nanoAddress, BigInteger.Pow(10, 30), label: "Example"), "nano.png");
 ```
 
-Addresses are not validated, so check them before publishing a code.
+Addresses are not validated, so check them before publishing a code. The exception is `QrPayloads.Nano`, which checks the address format and its checksum.
 
 Additional helpers include PayPal.Me, UPI, BezahlCode variants, Swiss QR Bill, Slovenian UPN, Russia payment order, crypto URIs, and social/app store links. See the API reference for the full list.
 
