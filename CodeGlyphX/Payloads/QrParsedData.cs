@@ -49,8 +49,14 @@ public static class QrParsedData {
     /// <summary>PayPal payment payload (PayPal.Me).</summary>
     public sealed record PayPal(string Handle, decimal? Amount, string? Currency, string Url);
 
-    /// <summary>Crypto/payment URI payload (bitcoin:, monero:, etc.).</summary>
-    public sealed record Crypto(string Scheme, string Address, decimal? Amount, string? Label, string? Message, IReadOnlyDictionary<string, string> Parameters);
+    /// <summary>Crypto/payment URI payload (bitcoin:, monero:, nano:, etc.).</summary>
+    public sealed record Crypto(string Scheme, string Address, decimal? Amount, string? Label, string? Message, IReadOnlyDictionary<string, string> Parameters) {
+        /// <summary>
+        /// The amount in the coin's smallest integer unit, for schemes whose URI carries one. For <c>nano:</c> this is
+        /// the raw amount (1 XNO = 10^30 raw), which does not fit <see cref="Amount"/>, so <see cref="Amount"/> stays <see langword="null"/>.
+        /// </summary>
+        public System.Numerics.BigInteger? AmountRaw { get; init; }
+    }
 
     /// <summary>EMVCo merchant-presented payment payload.</summary>
     public sealed record EmvCoMerchant(

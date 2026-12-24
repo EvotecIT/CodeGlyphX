@@ -438,7 +438,14 @@ public static class QrPayloadParser {
             : new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
         decimal? amount = null;
-        if (TryGetParameter(parameters, "amount", out var amountText) ||
+        System.Numerics.BigInteger? amountRaw = null;
+        if (scheme == "nano") {
+            // Nano URIs carry an integer count of raw (1 XNO = 10^30 raw), beyond the range and precision of decimal.
+            if (TryGetParameter(parameters, "amount", out var rawText) &&
+                System.Numerics.BigInteger.TryParse(rawText, NumberStyles.None, CultureInfo.InvariantCulture, out var parsedRaw)) {
+                amountRaw = parsedRaw;
+            }
+        } else if (TryGetParameter(parameters, "amount", out var amountText) ||
             TryGetParameter(parameters, "tx_amount", out amountText)) {
             if (decimal.TryParse(amountText, NumberStyles.Float, CultureInfo.InvariantCulture, out var parsedAmount)) {
                 amount = parsedAmount;
@@ -457,7 +464,7 @@ public static class QrPayloadParser {
             message = messageText;
         }
 
-        crypto = new QrParsedData.Crypto(scheme, address, amount, label, message, parameters);
+        crypto = new QrParsedData.Crypto(scheme, address, amount, label, message, parameters) { AmountRaw = amountRaw };
         return true;
     }
 
@@ -473,6 +480,7 @@ public static class QrPayloadParser {
             "bitcoincash" => true,
             "litecoin" => true,
             "monero" => true,
+            "nano" => true,
             "ethereum" => true,
             "eth" => true,
             "dogecoin" => true,
@@ -1030,6 +1038,8 @@ public static class QrPayloadParser {
                 if (string.IsNullOrWhiteSpace(crypto.Scheme)) validation.Add("Crypto scheme is missing.");
                 if (string.IsNullOrWhiteSpace(crypto.Address)) validation.Add("Crypto address is missing.");
                 if (crypto.Amount.HasValue && crypto.Amount.Value <= 0m) validation.Add("Crypto amount must be positive.");
+                if (crypto.AmountRaw.HasValue && crypto.AmountRaw.Value.Sign <= 0) validation.Add("Crypto amount must be positive.");
+                if (crypto.Scheme == "nano" && !QrPayloads.IsValidNanoAddress(crypto.Address)) validation.Add("Nano address is invalid.");
                 break;
             case QrPayloadType.EmvCoMerchant:
                 if (!parsed.TryGet<QrParsedData.EmvCoMerchant>(out var emv)) break;
