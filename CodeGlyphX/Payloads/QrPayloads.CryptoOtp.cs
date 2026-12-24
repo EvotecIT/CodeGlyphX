@@ -85,7 +85,7 @@ public static partial class QrPayloads {
         const double maxExactAmount = 90_071_992.54740991d;
         const decimal smallestUnit = 0.00000001m;
         var exact = amount > 0d && amount <= maxExactAmount
-            ? ParseShortestText(amount, 17, text => double.Parse(text, NumberStyles.Float, CultureInfo.InvariantCulture) == amount)
+            ? ParseShortestText(amount, 17, text => double.Parse(text, NumberStyles.Float, CultureInfo.InvariantCulture).Equals(amount))
             : 0m;
         if (exact < smallestUnit) {
             throw new ArgumentOutOfRangeException(nameof(amount), "Amount must be at least 0.00000001 and within the coin supply.");
@@ -96,7 +96,7 @@ public static partial class QrPayloads {
     private static decimal MoneroAmountFromSingle(float amount) {
         const decimal smallestUnit = 0.000000000001m;
         var exact = amount > 0f && amount <= (float)MaxMoneroAmount
-            ? ParseShortestText(amount, 9, text => float.Parse(text, NumberStyles.Float, CultureInfo.InvariantCulture) == amount)
+            ? ParseShortestText(amount, 9, text => float.Parse(text, NumberStyles.Float, CultureInfo.InvariantCulture).Equals(amount))
             : 0m;
         if (exact < smallestUnit) {
             throw new ArgumentOutOfRangeException(nameof(amount), "Amount must be at least 0.000000000001 and within the Monero range.");
