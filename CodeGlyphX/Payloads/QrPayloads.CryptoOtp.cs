@@ -81,23 +81,37 @@ public static partial class QrPayloads {
     }
 
     private static string FormatBitcoinLikeAmount(double amount) {
-        const double unitsPerCoin = 100_000_000d;
-        const double maxExactUnits = 9_007_199_254_740_991d;
-        // Whole units are exact in a double for every supported coin supply, unlike its decimal text on .NET Framework.
-        var units = Math.Round(amount * unitsPerCoin, MidpointRounding.AwayFromZero);
-        if (!(units >= 1d && units <= maxExactUnits)) {
+        // Eight decimal places are exact in a double up to 2^53 units, which covers every supported coin supply.
+        const double maxExactAmount = 90_071_992.54740991d;
+        const decimal smallestUnit = 0.00000001m;
+        var exact = amount > 0d && amount <= maxExactAmount
+            ? ParseShortestText(amount, 17, text => double.Parse(text, NumberStyles.Float, CultureInfo.InvariantCulture) == amount)
+            : 0m;
+        if (exact < smallestUnit) {
             throw new ArgumentOutOfRangeException(nameof(amount), "Amount must be at least 0.00000001 and within the coin supply.");
         }
-        return ((long)units / 100_000_000m).ToString("0.########", CultureInfo.InvariantCulture);
+        return Math.Round(exact, 8, MidpointRounding.AwayFromZero).ToString("0.########", CultureInfo.InvariantCulture);
     }
 
     private static decimal MoneroAmountFromSingle(float amount) {
-        if (!(amount > 0f && amount <= (float)MaxMoneroAmount)) {
-            throw new ArgumentOutOfRangeException(nameof(amount), "Amount must be greater than 0 and within the Monero range.");
+        const decimal smallestUnit = 0.000000000001m;
+        var exact = amount > 0f && amount <= (float)MaxMoneroAmount
+            ? ParseShortestText(amount, 9, text => float.Parse(text, NumberStyles.Float, CultureInfo.InvariantCulture) == amount)
+            : 0m;
+        if (exact < smallestUnit) {
+            throw new ArgumentOutOfRangeException(nameof(amount), "Amount must be at least 0.000000000001 and within the Monero range.");
         }
-        // Round-trip text keeps the digits the caller wrote; a direct cast keeps only seven significant digits.
-        var exact = decimal.Parse(amount.ToString("R", CultureInfo.InvariantCulture), NumberStyles.Float, CultureInfo.InvariantCulture);
         return Math.Round(exact, 12, MidpointRounding.AwayFromZero);
+    }
+
+    // The "R" format is not the shortest text on .NET Framework, so search for the digits the caller wrote.
+    private static decimal ParseShortestText(IFormattable value, int maxDigits, Func<string, bool> roundTrips) {
+        var text = string.Empty;
+        for (var digits = 1; digits <= maxDigits; digits++) {
+            text = value.ToString("G" + digits.ToString(CultureInfo.InvariantCulture), CultureInfo.InvariantCulture);
+            if (roundTrips(text)) break;
+        }
+        return decimal.Parse(text, NumberStyles.Float, CultureInfo.InvariantCulture);
     }
 
     // Monero stores amounts as unsigned 64-bit counts of 0.000000000001 XMR.

@@ -120,6 +120,7 @@
     <Compile Include="RenderingContractRegressionTests.cs" />
     <Compile Include="ScannerCompletionContractTests.cs" />
     <Compile Include="PostalImageValidationTests.cs" />
+    <Compile Include="QrPayloadsCryptoTests.cs" />
     <Compile Include="SwissQrCapacityTests.cs" />
     <Compile Include="SwissQrValidationBoundaryTests.cs" />
     <Compile Include="MaxiCodeImageTests.cs" />
