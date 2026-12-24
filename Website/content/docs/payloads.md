@@ -67,6 +67,22 @@ QR.Save(QrPayloads.Girocode(
 ), "sepa.png");
 ```
 
+## Cryptocurrency payments
+
+```csharp
+QR.Save(QrPayloads.BitcoinLike(
+    QrBitcoinLikeType.Bitcoin,
+    address: "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh",
+    amount: 0.015,
+    label: "Donation"
+), "bitcoin.png");
+
+// Pass Monero amounts as decimal to keep all twelve decimal places
+QR.Save(QrPayloads.Monero(moneroAddress, 1.25m, recipientName: "Example"), "monero.png");
+```
+
+Addresses are not validated, so check them before publishing a code.
+
 Additional helpers include PayPal.Me, UPI, BezahlCode variants, Swiss QR Bill, Slovenian UPN, Russia payment order, crypto URIs, and social/app store links. See the API reference for the full list.
 
 Auto-detect helper: `QrPayloads.Detect("...")` builds the best-known payload for mixed inputs.

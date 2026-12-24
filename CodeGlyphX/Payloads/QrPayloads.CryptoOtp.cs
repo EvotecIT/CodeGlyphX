@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 
 namespace CodeGlyphX.Payloads;
@@ -10,11 +11,18 @@ public static partial class QrPayloads {
     /// <summary>
     /// Builds a Bitcoin-like URI payload.
     /// </summary>
+    /// <param name="type">The URI scheme to use.</param>
+    /// <param name="address">The receiving address, with or without its matching URI scheme prefix.</param>
+    /// <param name="amount">The amount in whole coins, rounded to eight decimal places. Zero or <see langword="null"/> requests no specific amount.</param>
+    /// <param name="label">An optional recipient label.</param>
+    /// <param name="message">An optional payment message.</param>
+    /// <exception cref="ArgumentOutOfRangeException">The amount is negative, not finite, smaller than the smallest coin unit, or too large to represent exactly.</exception>
     public static QrPayloadData BitcoinLike(QrBitcoinLikeType type, string address, double? amount = null, string? label = null, string? message = null) {
-        if (string.IsNullOrEmpty(address)) throw new ArgumentException("Address must not be empty.", nameof(address));
+        var scheme = type.ToString().ToLowerInvariant() + ":";
+        var target = RemoveUriScheme(address, scheme);
         string? encLabel = string.IsNullOrEmpty(label) ? null : Uri.EscapeDataString(label);
         string? encMessage = string.IsNullOrEmpty(message) ? null : Uri.EscapeDataString(message);
-        string? encAmount = amount.HasValue ? amount.Value.ToString("#.########", CultureInfo.InvariantCulture) : null;
+        string? encAmount = amount.HasValue && amount.Value != 0d ? FormatBitcoinLikeAmount(amount.Value) : null;
 
         var parts = new List<string>(3);
         if (!string.IsNullOrEmpty(encLabel)) parts.Add("label=" + encLabel);
@@ -22,27 +30,87 @@ public static partial class QrPayloads {
         if (!string.IsNullOrEmpty(encAmount)) parts.Add("amount=" + encAmount);
 
         var query = parts.Count > 0 ? "?" + string.Join("&", parts.ToArray()) : string.Empty;
-        var payload = type.ToString().ToLowerInvariant() + ":" + address + query;
-        return new QrPayloadData(payload);
+        return new QrPayloadData(scheme + target + query);
     }
 
     /// <summary>
     /// Builds a Monero URI payload.
     /// </summary>
+    /// <param name="address">The receiving address.</param>
+    /// <param name="amount">The amount in XMR. Use the <see cref="decimal"/> overload for exact amounts, because <see cref="float"/> keeps only about seven significant digits.</param>
+    /// <param name="paymentId">A legacy standalone payment ID. Monero has deprecated these; use an integrated address instead.</param>
+    /// <param name="recipientName">An optional recipient name.</param>
+    /// <param name="description">An optional payment description.</param>
+    /// <exception cref="ArgumentOutOfRangeException">The amount is not positive, is smaller than the smallest Monero unit, or exceeds the largest supported amount.</exception>
     public static QrPayloadData Monero(string address, float? amount = null, string? paymentId = null, string? recipientName = null, string? description = null) {
-        if (string.IsNullOrEmpty(address)) throw new ArgumentException("Address must not be empty.", nameof(address));
-        if (amount.HasValue && amount <= 0f) throw new ArgumentOutOfRangeException(nameof(amount), "Amount must be greater than 0.");
+        return BuildMonero(address, amount.HasValue ? MoneroAmountFromSingle(amount.Value) : null, paymentId, recipientName, description);
+    }
 
-        var sb = new StringBuilder();
-        sb.Append("monero://").Append(address);
-        var hasQuery = !string.IsNullOrEmpty(paymentId) || !string.IsNullOrEmpty(recipientName) || !string.IsNullOrEmpty(description) || amount.HasValue;
-        if (hasQuery) sb.Append('?');
-        if (!string.IsNullOrEmpty(paymentId)) sb.Append("tx_payment_id=").Append(Uri.EscapeDataString(paymentId)).Append('&');
-        if (!string.IsNullOrEmpty(recipientName)) sb.Append("recipient_name=").Append(Uri.EscapeDataString(recipientName)).Append('&');
-        if (amount.HasValue) sb.Append("tx_amount=").Append(amount.Value.ToString(CultureInfo.InvariantCulture)).Append('&');
-        if (!string.IsNullOrEmpty(description)) sb.Append("tx_description=").Append(Uri.EscapeDataString(description));
-        var payload = sb.ToString().TrimEnd('&');
-        return new QrPayloadData(payload);
+    /// <summary>
+    /// Builds a Monero URI payload with an exact amount.
+    /// </summary>
+    /// <param name="address">The receiving address.</param>
+    /// <param name="amount">The amount in XMR, with up to twelve decimal places.</param>
+    /// <param name="recipientName">An optional recipient name.</param>
+    /// <param name="description">An optional payment description.</param>
+    /// <exception cref="ArgumentOutOfRangeException">The amount is not positive, has more than twelve decimal places, or exceeds the largest supported amount.</exception>
+    // The lower priority keeps integer arguments bound to the original overload, whose third parameter differs.
+    [OverloadResolutionPriority(-1)]
+    public static QrPayloadData Monero(string address, decimal amount, string? recipientName = null, string? description = null) {
+        return BuildMonero(address, amount, null, recipientName, description);
+    }
+
+    private static QrPayloadData BuildMonero(string address, decimal? amount, string? paymentId, string? recipientName, string? description) {
+        const string scheme = "monero:";
+        var target = RemoveUriScheme(address, scheme);
+        var parts = new List<string>(4);
+        if (!string.IsNullOrEmpty(paymentId)) parts.Add("tx_payment_id=" + Uri.EscapeDataString(paymentId));
+        if (!string.IsNullOrEmpty(recipientName)) parts.Add("recipient_name=" + Uri.EscapeDataString(recipientName));
+        if (amount.HasValue) parts.Add("tx_amount=" + FormatMoneroAmount(amount.Value));
+        if (!string.IsNullOrEmpty(description)) parts.Add("tx_description=" + Uri.EscapeDataString(description));
+
+        var query = parts.Count > 0 ? "?" + string.Join("&", parts.ToArray()) : string.Empty;
+        return new QrPayloadData(scheme + target + query);
+    }
+
+    private static string RemoveUriScheme(string address, string scheme) {
+        if (string.IsNullOrEmpty(address)) throw new ArgumentException("Address must not be empty.", nameof(address));
+        var target = address.StartsWith(scheme, StringComparison.OrdinalIgnoreCase) ? address.Substring(scheme.Length) : address;
+        if (target.Length == 0) throw new ArgumentException("Address must not be empty.", nameof(address));
+        return target;
+    }
+
+    private static string FormatBitcoinLikeAmount(double amount) {
+        const double unitsPerCoin = 100_000_000d;
+        const double maxExactUnits = 9_007_199_254_740_991d;
+        // Whole units are exact in a double for every supported coin supply, unlike its decimal text on .NET Framework.
+        var units = Math.Round(amount * unitsPerCoin, MidpointRounding.AwayFromZero);
+        if (!(units >= 1d && units <= maxExactUnits)) {
+            throw new ArgumentOutOfRangeException(nameof(amount), "Amount must be at least 0.00000001 and within the coin supply.");
+        }
+        return ((long)units / 100_000_000m).ToString("0.########", CultureInfo.InvariantCulture);
+    }
+
+    private static decimal MoneroAmountFromSingle(float amount) {
+        if (!(amount > 0f && amount <= (float)MaxMoneroAmount)) {
+            throw new ArgumentOutOfRangeException(nameof(amount), "Amount must be greater than 0 and within the Monero range.");
+        }
+        // Round-trip text keeps the digits the caller wrote; a direct cast keeps only seven significant digits.
+        var exact = decimal.Parse(amount.ToString("R", CultureInfo.InvariantCulture), NumberStyles.Float, CultureInfo.InvariantCulture);
+        return Math.Round(exact, 12, MidpointRounding.AwayFromZero);
+    }
+
+    // Monero stores amounts as unsigned 64-bit counts of 0.000000000001 XMR.
+    private const decimal MaxMoneroAmount = 18446744.073709551615m;
+
+    private static string FormatMoneroAmount(decimal amount) {
+        if (amount <= 0m || amount > MaxMoneroAmount) {
+            throw new ArgumentOutOfRangeException(nameof(amount), "Amount must be greater than 0 and within the Monero range.");
+        }
+        if (Math.Round(amount, 12) != amount) {
+            throw new ArgumentOutOfRangeException(nameof(amount), "Amount must not have more than 12 decimal places.");
+        }
+        return amount.ToString("0.############", CultureInfo.InvariantCulture);
     }
 
     /// <summary>
