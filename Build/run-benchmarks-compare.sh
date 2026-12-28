@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-FRAMEWORK="net8.0"
+FRAMEWORK="net10.0"
 CONFIGURATION="Release"
 ARTIFACTS_ROOT=""
 NO_BASE=0
@@ -21,7 +21,7 @@ usage() {
 Usage: $(basename "$0") [options]
 
 Options:
-  --framework <tfm>          Target framework (default: net8.0)
+  --framework <tfm>          Target framework (default: net10.0)
   --configuration <cfg>      Build configuration (default: Release)
   --artifacts-root <path>    Root folder for BenchmarkDotNet artifacts (default: Build/BenchmarkResults)
   --no-base                  Skip CodeGlyphX-only benchmarks

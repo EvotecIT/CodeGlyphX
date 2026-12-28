@@ -131,7 +131,7 @@ if (-not [string]::IsNullOrWhiteSpace($PowerForgeRoot)) {
     $PowerForgeCliProject = Join-Path $PowerForgeCliRoot 'PowerForge.Web.Cli.csproj'
     $PowerForgeBinRoot = Join-Path $PowerForgeCliRoot 'bin'
 
-    $tfms = @('net10.0', 'net8.0')
+    $tfms = @('net10.0')
     foreach ($tfm in $tfms) {
         $releaseTfmRoot = Join-Path (Join-Path $PowerForgeBinRoot 'Release') $tfm
         $debugTfmRoot = Join-Path (Join-Path $PowerForgeBinRoot 'Debug') $tfm

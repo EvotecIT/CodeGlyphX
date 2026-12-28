@@ -6,7 +6,7 @@
       "title": "Start",
       "key": "var(--cgx-violet)",
       "topics": [
-        { "card": "installation", "title": "Installation", "url": "/docs/installation/", "summary": "One NuGet package for .NET 8, 10, Standard 2.0 and Framework 4.7.2.", "value": "https://www.nuget.org/packages/CodeGlyphX" },
+        { "card": "installation", "title": "Installation", "url": "/docs/installation/", "summary": "One NuGet package for .NET 10, Standard 2.0 and Framework 4.7.2.", "value": "https://www.nuget.org/packages/CodeGlyphX" },
         { "card": "quickstart", "title": "Quick start", "url": "/docs/quickstart/", "summary": "Your first QR code, barcode and decode in a few lines.", "value": "Hello, World!" },
         { "card": "symbol-capabilities", "title": "All supported formats", "url": "/docs/symbol-capabilities/", "summary": "The complete 65-format matrix: encoding, module or colour-cell decoding, image scanning and format hints.", "value": "CodeGlyphX" },
         { "card": "migration-3", "title": "Migrate to 3.0", "url": "/docs/migration-3/", "summary": "Encoding apart from appearance, unified scanning, stable results.", "value": "CODEGLYPHX 3.0" }

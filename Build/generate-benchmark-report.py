@@ -610,7 +610,7 @@ def main():
     parser.add_argument("--artifacts-path")
     parser.add_argument("--qualify-existing", action="store_true", help="Label historical generated reports without inventing new measurements.")
     parser.add_argument("--output", default=None)
-    parser.add_argument("--framework", default="net8.0")
+    parser.add_argument("--framework", default="net10.0")
     parser.add_argument("--configuration", default="Release")
     parser.add_argument("--run-mode", default=None, choices=["quick", "full"])
     parser.add_argument("--os-name", default=None, choices=["windows", "linux", "macos"])

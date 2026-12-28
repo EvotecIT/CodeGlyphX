@@ -54,10 +54,6 @@
           DestinationFolder="wwwroot\api-docs"
           SkipUnchangedFiles="true"
           Condition="Exists('..\CodeGlyphX\bin\$(Configuration)\net10.0\CodeGlyphX.xml')" />
-    <Copy SourceFiles="..\CodeGlyphX\bin\$(Configuration)\net8.0\CodeGlyphX.xml"
-          DestinationFolder="wwwroot\api-docs"
-          SkipUnchangedFiles="true"
-          Condition="!Exists('..\CodeGlyphX\bin\$(Configuration)\net10.0\CodeGlyphX.xml') and Exists('..\CodeGlyphX\bin\$(Configuration)\net8.0\CodeGlyphX.xml')" />
   </Target>
 
 </Project>

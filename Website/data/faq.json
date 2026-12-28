@@ -15,7 +15,7 @@
           "question": "Which .NET versions are supported?",
           "answer": [
             "<p>CodeGlyphX targets multiple frameworks for maximum compatibility:</p>",
-            "<ul><li><strong>.NET 8.0 and .NET 10.0</strong> - Full library surface with trim/AOT analyzers; CI executes a .NET 8 NativeAOT smoke application</li><li><strong>.NET Framework 4.7.2</strong> - Legacy Windows compatibility with a reduced QR image fallback</li><li><strong>.NET Standard 2.0</strong> - Older-runtime compatibility with a reduced QR image fallback</li></ul>"
+            "<ul><li><strong>.NET 10.0</strong> - Full library surface with trim/AOT analyzers; CI executes a .NET 10 NativeAOT smoke application</li><li><strong>.NET Framework 4.7.2</strong> - Legacy Windows compatibility with a reduced QR image fallback</li><li><strong>.NET Standard 2.0</strong> - Older-runtime compatibility with a reduced QR image fallback</li></ul>"
           ]
         },
         {
@@ -29,7 +29,7 @@
           "id": "native-dependencies",
           "question": "Does CodeGlyphX require native graphics dependencies?",
           "answer": [
-            "<p>No. CodeGlyphX does not require System.Drawing, SkiaSharp, ImageSharp, or a native codec library. The .NET 8.0 and .NET 10.0 package targets have no runtime package dependency.</p>",
+            "<p>No. CodeGlyphX does not require System.Drawing, SkiaSharp, ImageSharp, or a native codec library. The .NET 10.0 package target has no runtime package dependency.</p>",
             "<p><em>.NET Standard 2.0 and .NET Framework 4.7.2 include the managed System.Memory package.</em></p>"
           ]
         }
@@ -42,14 +42,14 @@
           "id": "aot-compatible",
           "question": "Does CodeGlyphX work with Native AOT?",
           "answer": [
-            "<p>Yes for the supported modern targets. The library enables AOT analyzers for .NET 8.0 and .NET 10.0, and CI publishes and executes a .NET 8.0 NativeAOT consumer using the primary public APIs.</p>"
+            "<p>Yes for the supported modern targets. The library enables AOT analyzers for .NET 10.0, and CI publishes and executes a .NET 10.0 NativeAOT consumer using the primary public APIs.</p>"
           ]
         },
         {
           "id": "trimming-safe",
           "question": "Is it trimming-safe?",
           "answer": [
-            "<p>The .NET 8.0 and .NET 10.0 targets enable the trim analyzer. Keep the analyzer enabled in consuming applications and treat any new warning as a release blocker.</p>"
+            "<p>The .NET 10.0 target enables the trim analyzer. Keep the analyzer enabled in consuming applications and treat any new warning as a release blocker.</p>"
           ]
         },
         {

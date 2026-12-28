@@ -21,7 +21,7 @@ jobs:
     name: Test (${{ matrix.os }}, ${{ matrix.framework }}${{ matrix.shard && format(', {0}', matrix.shard) || '' }})
     # Prefer private/self-hosted runners for private repos to reduce hosted spend.
     runs-on: ${{ fromJSON(github.event.repository.private && matrix.selfHostedRunner || format('["{0}"]', matrix.os)) }}
-    # Every platform runs the .NET 8 and .NET 10 corpora; Windows also runs .NET Framework.
+    # Every platform runs the .NET 10 corpora; Windows also runs .NET Framework.
     # macOS joins the full matrix on default-branch pushes and manual runs. Modern-framework suites run in three
     # shards (changes.yml); the first shard of each lane also runs the one-off builds.
     timeout-minutes: ${{ matrix.os == 'macos-latest' && 30 || 45 }}
@@ -44,26 +44,21 @@ jobs:
           "NUGET_PACKAGES=$env:RUNNER_TEMP\nuget\packages" >> $env:GITHUB_ENV
           "NUGET_HTTP_CACHE_PATH=$env:RUNNER_TEMP\nuget\http-cache" >> $env:GITHUB_ENV
 
-      - name: Setup .NET 8
-        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
-        with:
-          dotnet-version: "8.0.x"
-
       - name: Setup .NET 10
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: "10.0.x"
 
       - name: Build complete solution
-        if: runner.os == 'Windows' && matrix.framework == 'net8.0' && matrix.primary
+        if: runner.os == 'Windows' && matrix.framework == 'net10.0' && matrix.primary
         run: dotnet build CodeGlyphX.sln -c Release --nologo
 
       - name: Build test framework
-        if: runner.os != 'Windows' || matrix.framework != 'net8.0' || !matrix.primary
+        if: runner.os != 'Windows' || matrix.framework != 'net10.0' || !matrix.primary
         run: dotnet build CodeGlyphX.Tests/CodeGlyphX.Tests.csproj -c Release -f ${{ matrix.framework }} --nologo
 
       - name: Build portable projects
-        if: runner.os != 'Windows' && matrix.framework == 'net8.0' && matrix.primary
+        if: runner.os != 'Windows' && matrix.framework == 'net10.0' && matrix.primary
         run: |
           dotnet build CodeGlyphX/CodeGlyphX.csproj -c Release -f netstandard2.0 --nologo
           dotnet build CodeGlyphX.Examples/CodeGlyphX.Examples.csproj -c Release --nologo
@@ -118,11 +113,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Setup .NET 8
-        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
-        with:
-          dotnet-version: "8.0.x"
-
       - name: Setup .NET 10
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
@@ -150,14 +140,14 @@ jobs:
       - name: Compile package consumer for supported runtimes
         run: dotnet build Build/PackageConsumer/PackageConsumer.csproj -c Release --no-restore --nologo
 
-      - name: Run package consumer (net8.0)
-        run: dotnet run --project Build/PackageConsumer/PackageConsumer.csproj -c Release -f net8.0 --no-restore --no-build
+      - name: Run package consumer (net10.0)
+        run: dotnet run --project Build/PackageConsumer/PackageConsumer.csproj -c Release -f net10.0 --no-restore --no-build
 
       - name: Run package consumer (net10.0)
         run: dotnet run --project Build/PackageConsumer/PackageConsumer.csproj -c Release -f net10.0 --no-restore --no-build
 
       - name: Publish NativeAOT consumer
-        run: dotnet publish CodeGlyphX.Examples/CodeGlyphX.Examples.csproj -c Release -f net8.0 -r linux-x64 -p:PublishAot=true --self-contained true -o artifacts/aot-smoke --nologo
+        run: dotnet publish CodeGlyphX.Examples/CodeGlyphX.Examples.csproj -c Release -f net10.0 -r linux-x64 -p:PublishAot=true --self-contained true -o artifacts/aot-smoke --nologo
 
       - name: Run NativeAOT public API smoke test
         env:

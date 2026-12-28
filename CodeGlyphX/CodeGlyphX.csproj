@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <PackageVersion>3.2.0</PackageVersion>
-    <TargetFrameworks Condition="'$(PublishAot)' != 'true'">netstandard2.0;net472;net8.0;net10.0</TargetFrameworks>
-    <TargetFrameworks Condition="'$(PublishAot)' == 'true'">net8.0;net10.0</TargetFrameworks>
+    <TargetFrameworks Condition="'$(PublishAot)' != 'true'">netstandard2.0;net472;net10.0</TargetFrameworks>
+    <TargetFrameworks Condition="'$(PublishAot)' == 'true'">net10.0</TargetFrameworks>
     <Title>CodeGlyphX</Title>
     <PackageId>CodeGlyphX</PackageId>
     <Description>Pure-managed QR, retail barcode, industrial symbol, payload, image, and document rendering toolkit for .NET.</Description>
@@ -27,11 +27,11 @@
     <ApiCompatPermitUnnecessarySuppressions>false</ApiCompatPermitUnnecessarySuppressions>
     <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)' == 'Release' And ('$(TargetFramework)' == 'net8.0' Or '$(TargetFramework)' == 'net10.0') ">
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' And '$(TargetFramework)' == 'net10.0' ">
     <IsTrimmable>true</IsTrimmable>
     <IsAotCompatible>true</IsAotCompatible>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(TargetFramework)' == 'net8.0' Or '$(TargetFramework)' == 'net10.0' ">
+  <PropertyGroup Condition=" '$(TargetFramework)' == 'net10.0' ">
     <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
     <EnableAotAnalyzer>true</EnableAotAnalyzer>
     <EnableSingleFileAnalyzer>true</EnableSingleFileAnalyzer>
@@ -59,9 +59,10 @@
     <PackageReference Include="System.Text.Encoding.CodePages" Version="11.0.1" />
   </ItemGroup>
   <ItemGroup>
+    <!-- The baseline still ships net8.0 assets; that target was removed on purpose. -->
+    <PackageValidationBaselineFrameworkToIgnore Include="net8.0" />
     <ApiCompatSuppressionFile Include="CompatibilitySuppressions.xml" />
     <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.405" PrivateAssets="all" />
-    <!-- SourceLink 11 brings System.IO.Hashing 11, which does not support .NET 8. -->
     <PackageReference Update="Microsoft.SourceLink.GitHub" Version="11.0.101" Condition="'$(TargetFramework)' == 'net10.0'" />
   </ItemGroup>
 </Project>

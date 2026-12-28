@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string] $FuzzAssembly = (Join-Path $PSScriptRoot '../CodeGlyphX.Fuzz/bin/Release/net8.0/CodeGlyphX.Fuzz.dll'),
+    [string] $FuzzAssembly = (Join-Path $PSScriptRoot '../CodeGlyphX.Fuzz/bin/Release/net10.0/CodeGlyphX.Fuzz.dll'),
     [string] $OutputDirectory = (Join-Path $PSScriptRoot '../artifacts/fuzz-replay'),
     [ValidateRange(1, 128)]
     [int] $MaxCases = 32

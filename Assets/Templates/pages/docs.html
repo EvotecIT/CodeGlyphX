@@ -131,7 +131,7 @@ if (QrImageDecoder.TryDecodeImage(imageBytes, out var result))
 
             <h2>Supported Frameworks</h2>
             <ul style="color: var(--text-muted); margin-left: 1.5rem;">
-                <li><strong>.NET 8.0+</strong> - Full support, no additional dependencies</li>
+                <li><strong>.NET 10.0+</strong> - Full support, no additional dependencies</li>
                 <li><strong>.NET Standard 2.0</strong> - Requires System.Memory 4.5.5</li>
                 <li><strong>.NET Framework 4.7.2+</strong> - Requires System.Memory 4.5.5</li>
             </ul>
@@ -142,7 +142,7 @@ if (QrImageDecoder.TryDecodeImage(imageBytes, out var result))
                 <thead>
                     <tr style="border-bottom: 1px solid var(--border);">
                         <th style="text-align: left; padding: 0.75rem;">Feature</th>
-                        <th style="text-align: left; padding: 0.75rem;">net8.0+</th>
+                        <th style="text-align: left; padding: 0.75rem;">net10.0+</th>
                         <th style="text-align: left; padding: 0.75rem;">net472 / netstandard2.0</th>
                     </tr>
                 </thead>
@@ -197,7 +197,7 @@ else
 {
     // net472 fallback: decode from module grids or use a net8+ worker.
 }</pre>
-            <p class="text-muted"><strong>Choosing a target:</strong> pick <code>net8.0+</code> for QR image decoding, pixel debug tools, Span APIs, and maximum throughput. Pick <code>net472</code>/<code>netstandard2.0</code> for legacy apps that only need encoding, rendering, and module-grid decode.</p>
+            <p class="text-muted"><strong>Choosing a target:</strong> pick <code>net10.0+</code> for QR image decoding, pixel debug tools, Span APIs, and maximum throughput. Pick <code>net472</code>/<code>netstandard2.0</code> for legacy apps that only need encoding, rendering, and module-grid decode.</p>
         </section>
 
         <section id="quickstart">
@@ -288,7 +288,7 @@ if (QrImageDecoder.TryDecodeImage(imageBytes, out var result))
             </table>
 
             <h2>Run the Benchmarks</h2>
-            <pre class="code-block">dotnet run -c Release --framework net8.0 --project CodeGlyphX.Benchmarks/CodeGlyphX.Benchmarks.csproj -- --filter "*"</pre>
+            <pre class="code-block">dotnet run -c Release --framework net10.0 --project CodeGlyphX.Benchmarks/CodeGlyphX.Benchmarks.csproj -- --filter "*"</pre>
         </section>
 
         <section id="qr">

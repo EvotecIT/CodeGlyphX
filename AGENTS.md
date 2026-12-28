@@ -28,23 +28,22 @@ No System.Drawing, SkiaSharp, ImageSharp or native codec library.
 dotnet build CodeGlyphX.sln -c Release
 ./Build/Download-ImageSamples.ps1 -NoUpdateManifest        # hash-pinned test corpora, once
 ./Build/Download-ExternalSamples.ps1 -NoUpdateManifest
-dotnet test CodeGlyphX.Tests/CodeGlyphX.Tests.csproj -c Release -f net8.0
 dotnet test CodeGlyphX.Tests/CodeGlyphX.Tests.csproj -c Release -f net10.0
 dotnet test CodeGlyphX.Tests/CodeGlyphX.Tests.csproj -c Release -f net472   # Windows only
 dotnet pack CodeGlyphX/CodeGlyphX.csproj -c Release -o artifacts/packages
 ./Build/Assert-Package.ps1 -PackageDirectory artifacts/packages
-dotnet publish CodeGlyphX.Examples/CodeGlyphX.Examples.csproj -c Release -f net8.0 -r linux-x64 -p:PublishAot=true --self-contained true -o artifacts/aot-smoke
+dotnet publish CodeGlyphX.Examples/CodeGlyphX.Examples.csproj -c Release -f net10.0 -r linux-x64 -p:PublishAot=true --self-contained true -o artifacts/aot-smoke
 ```
 
-Targets: `netstandard2.0`, `net472`, `net8.0` and `net10.0`. `net8.0`/`net10.0`
+Targets: `netstandard2.0`, `net472` and `net10.0`. `net10.0`
 get the full QR pixel pipeline, trim/AOT analyzers and no runtime package
 dependency. `netstandard2.0`/`net472` depend on `System.Memory` and have a
 less capable QR image fallback.
 
 Release-only: `Build/Build-Project.ps1` (via `Build/project.build.json`).
 Before a release, the full solution (including fuzz and examples) builds,
-`net8.0`, `net10.0` and Windows `net472` tests pass, `.nupkg`/`.snupkg`
-contents cover all four targets, a NativeAOT consumer runs, and the website
+`net10.0` and Windows `net472` tests pass, `.nupkg`/`.snupkg`
+contents cover all three targets, a NativeAOT consumer runs, and the website
 API docs are built from current XML output.
 
 ## Generated files

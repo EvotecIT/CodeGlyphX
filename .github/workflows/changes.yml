@@ -104,17 +104,12 @@ jobs:
           shards.append("&".join(prefix.replace("~", "!~") + name + "." for group in heavy for name in group))
           include = []
           for platform, label, budget, frameworks in [
-              ("ubuntu-latest", "linux", "4", ["net8.0", "net10.0"]),
-              ("macos-latest", "macOS", "1", ["net8.0", "net10.0"]),
-              ("windows-latest", "windows", "1", ["net8.0", "net10.0", "net472"]),
+              ("ubuntu-latest", "linux", "4", ["net10.0"]),
+              ("macos-latest", "macOS", "1", ["net10.0"]),
+              ("windows-latest", "windows", "1", ["net10.0", "net472"]),
           ]:
               if event == "pull_request" and platform == "macos-latest":
                   continue
-              # PRs run both modern frameworks on Linux. Windows keeps .NET 8 (complete solution build)
-              # and .NET Framework; its .NET 10 suite runs for shared build inputs, default-branch pushes and
-              # manual runs.
-              if not full and platform == "windows-latest":
-                  frameworks = ["net8.0", "net472"]
               for framework in frameworks:
                   lane = dict(os=platform, framework=framework,
                               selfHostedRunner=json.dumps(["self-hosted", label]),

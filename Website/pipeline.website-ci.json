@@ -217,7 +217,7 @@
       "apiLevel": "Summary",
       "name": "CodeGlyphX",
       "license": "Apache-2.0",
-      "targets": ".NET 8+, .NET 10+, .NET Standard 2.0"
+      "targets": ".NET 10+, .NET Standard 2.0"
     },
     {
       "task": "sitemap",

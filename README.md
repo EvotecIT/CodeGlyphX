@@ -745,14 +745,13 @@ See [SECURITY.md](https://github.com/EvotecIT/CodeGlyphX/blob/master/SECURITY.md
 
 | Target | Intended use | Package dependencies |
 | --- | --- | --- |
-| `net8.0` | Current applications, full QR pixel pipeline, trimming/NativeAOT | None |
 | `net10.0` | Current applications, full QR pixel pipeline, trimming/NativeAOT | None |
 | `netstandard2.0` | Legacy-compatible libraries | `System.Memory`, `System.Text.Encoding.CodePages` |
 | `net472` | .NET Framework applications | `System.Memory`, `System.Text.Encoding.CodePages` |
 
-The package is pure managed on every target. QR image decoding on `netstandard2.0` and `net472` uses a less capable fallback intended for clean/generated images; use `net8.0` or newer for screenshots, stylized codes, and the full pixel pipeline.
+The package is pure managed on every target. QR image decoding on `netstandard2.0` and `net472` uses a less capable fallback intended for clean/generated images; use `net10.0` or newer for screenshots, stylized codes, and the full pixel pipeline.
 
-CI builds and tests Windows, Linux, and macOS; builds the complete solution on Windows; packs and inspects the NuGet and symbol packages; and publishes and executes a `net8.0` NativeAOT consumer.
+CI builds and tests Windows, Linux, and macOS; builds the complete solution on Windows; packs and inspects the NuGet and symbol packages; and publishes and executes a `net10.0` NativeAOT consumer.
 
 ## Codec limits worth knowing
 
@@ -771,7 +770,6 @@ See the [2.0 migration guide](https://github.com/EvotecIT/CodeGlyphX/blob/master
 
 ```powershell
 dotnet build CodeGlyphX.sln -c Release
-dotnet test CodeGlyphX.Tests/CodeGlyphX.Tests.csproj -c Release -f net8.0
 dotnet test CodeGlyphX.Tests/CodeGlyphX.Tests.csproj -c Release -f net10.0
 dotnet pack CodeGlyphX/CodeGlyphX.csproj -c Release -o artifacts/packages
 ./Build/Assert-Package.ps1 -PackageDirectory artifacts/packages

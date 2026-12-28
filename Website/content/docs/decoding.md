@@ -156,7 +156,7 @@ Negative limit values throw `ArgumentOutOfRangeException` when assigning propert
 - Unsupported VP8 WebP animation interframes fail; CodeGlyphX does not substitute transparent or repeated pixels.
 - `ImageReader.DecodeRgba32` returns the first TIFF page. Use the TIFF page APIs for multi-page input.
 - PDF decode is limited to supported embedded JPEG/Flate image cases; PostScript requires external rasterization.
-- The `netstandard2.0` and `net472` QR pixel fallback is intended for clean/generated images. Use `net8.0` or newer for the full screenshot and stylized-code pipeline.
+- The `netstandard2.0` and `net472` QR pixel fallback is intended for clean/generated images. Use `net10.0` or newer for the full screenshot and stylized-code pipeline.
 
 ## Optional external corpora
 

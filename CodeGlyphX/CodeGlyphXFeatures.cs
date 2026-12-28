@@ -70,8 +70,6 @@ public static class CodeGlyphXFeatures {
         get {
 #if NET10_0_OR_GREATER
             return "net10.0";
-#elif NET8_0_OR_GREATER
-            return "net8.0";
 #elif NET472
             return "net472";
 #elif NETSTANDARD2_0
