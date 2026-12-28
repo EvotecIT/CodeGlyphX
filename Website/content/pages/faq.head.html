@@ -16,7 +16,7 @@
             "name": "Which .NET versions are supported?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "CodeGlyphX targets .NET 8.0 and .NET 10.0 with the full library surface and trim/AOT analyzers. CI executes a .NET 8 NativeAOT smoke application. .NET Framework 4.7.2 and .NET Standard 2.0 provide compatibility with a reduced QR image fallback."
+                "text": "CodeGlyphX targets .NET 10.0 with the full library surface and trim/AOT analyzers. CI executes a .NET 10 NativeAOT smoke application. .NET Framework 4.7.2 and .NET Standard 2.0 provide compatibility with a reduced QR image fallback."
             }
         },
         {
@@ -32,7 +32,7 @@
             "name": "Does CodeGlyphX require native graphics dependencies?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. CodeGlyphX does not require System.Drawing, SkiaSharp, ImageSharp, or a native codec library. The .NET 8.0 and .NET 10.0 targets have no runtime package dependency. .NET Standard 2.0 and .NET Framework 4.7.2 include the managed System.Memory package."
+                "text": "No. CodeGlyphX does not require System.Drawing, SkiaSharp, ImageSharp, or a native codec library. The .NET 10.0 target has no runtime package dependency. .NET Standard 2.0 and .NET Framework 4.7.2 include the managed System.Memory package."
             }
         },
         {
@@ -40,7 +40,7 @@
             "name": "Does CodeGlyphX work with Native AOT?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "The library enables AOT analyzers for .NET 8.0 and .NET 10.0, and CI publishes and executes a .NET 8.0 NativeAOT consumer using the primary public APIs."
+                "text": "The library enables AOT analyzers for .NET 10.0, and CI publishes and executes a .NET 10.0 NativeAOT consumer using the primary public APIs."
             }
         },
         {
@@ -48,7 +48,7 @@
             "name": "Is it trimming-safe?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "The .NET 8.0 and .NET 10.0 targets enable the trim analyzer. Keep the analyzer enabled in consuming applications and treat any new warning as a release blocker."
+                "text": "The .NET 10.0 target enables the trim analyzer. Keep the analyzer enabled in consuming applications and treat any new warning as a release blocker."
             }
         },
         {

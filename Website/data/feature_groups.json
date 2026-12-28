@@ -31,7 +31,7 @@
     "cards": [
       {
         "title": "AOT & Trim Ready",
-        "text": "CI publishes and executes a .NET 8 NativeAOT consumer.",
+        "text": "CI publishes and executes a .NET 10 NativeAOT consumer.",
         "icon": "bolt"
       },
       {

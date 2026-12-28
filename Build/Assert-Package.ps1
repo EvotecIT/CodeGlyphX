@@ -71,7 +71,6 @@ function Assert-DependencyGroups {
     $expected = @{
         '.NETStandard2.0' = @('System.Memory', 'System.Text.Encoding.CodePages')
         '.NETFramework4.7.2' = @('System.Memory', 'System.Text.Encoding.CodePages')
-        'net8.0' = @()
         'net10.0' = @()
     }
     foreach ($targetFramework in $expected.Keys) {
@@ -87,7 +86,7 @@ function Assert-DependencyGroups {
     }
 }
 
-$frameworks = @('netstandard2.0', 'net472', 'net8.0', 'net10.0')
+$frameworks = @('netstandard2.0', 'net472', 'net10.0')
 $libraryEntries = foreach ($framework in $frameworks) {
     "lib/$framework/CodeGlyphX.dll"
     "lib/$framework/CodeGlyphX.xml"

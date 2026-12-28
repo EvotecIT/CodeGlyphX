@@ -1,7 +1,7 @@
 ﻿param(
     [string]$ArtifactsPath,
     [string]$OutputPath,
-    [string]$Framework = "net8.0",
+    [string]$Framework = "net10.0",
     [string]$Configuration = "Release",
     [string]$RunMode,
     [string]$OsName,

@@ -16,7 +16,7 @@ CodeGlyphX is a pure-managed .NET library for generating and decoding 65 physica
 - **Encode and decode** - Supported symbologies have explicit APIs and documented limits
 - **Multiple output formats** - PNG, SVG, PDF, EPS, HTML, and many more
 - **Cross-platform** - Windows, Linux, macOS
-- **AOT validated** - CI publishes and executes a `net8.0` NativeAOT consumer
+- **AOT validated** - CI publishes and executes a `net10.0` NativeAOT consumer
 
 The [capability matrix](/docs/symbol-capabilities/) lists every physical format and separates encoding, module or colour-cell decoding, image scanning, default selection and multiple results. [Profiles and controls](/docs/barcode-profiles/) cover checked identifiers, GS1, HIBC, linked Composite and specialist options. These profiles use existing carriers rather than adding duplicate format counts.
 

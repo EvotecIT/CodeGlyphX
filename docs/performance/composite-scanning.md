@@ -14,7 +14,7 @@ separate component geometry, cropped carriers and perspective recovery were abse
 Run the focused quality checks from the repository root with an explicit task-owned output path:
 
 ```powershell
-dotnet test CodeGlyphX.Tests/CodeGlyphX.Tests.csproj -c Release -f net8.0 `
+dotnet test CodeGlyphX.Tests/CodeGlyphX.Tests.csproj -c Release -f net10.0 `
     --artifacts-path <scratch>/artifacts `
     --filter 'FullyQualifiedName~CompositeCarrierImageTests|FullyQualifiedName~CompositeCarrierConformanceTests' `
     --logger trx --results-directory <scratch>/results
@@ -71,7 +71,7 @@ and unrelated components remain negative controls. Public sampled-module validat
 exact; none of these image normalizations changes that contract.
 
 ```powershell
-dotnet test CodeGlyphX.Tests/CodeGlyphX.Tests.csproj -c Release -f net8.0 `
+dotnet test CodeGlyphX.Tests/CodeGlyphX.Tests.csproj -c Release -f net10.0 `
     --filter 'FullyQualifiedName~BarcodePrint|FullyQualifiedName~BarcodeFontContract|FullyQualifiedName~Composite|FullyQualifiedName~SwissQr|FullyQualifiedName~RenderingContract'
 ```
 

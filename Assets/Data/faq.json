@@ -13,7 +13,7 @@
         {
           "id": "which-dotnet-versions",
           "question": "Which .NET versions are supported?",
-          "answer": "<p>CodeGlyphX targets multiple frameworks for maximum compatibility:</p><ul><li><strong>.NET 8.0 and .NET 10.0</strong> - Full support with AOT and trimming</li><li><strong>.NET Framework 4.7.2</strong> - For legacy Windows applications</li><li><strong>.NET Standard 2.0</strong> - For cross-platform compatibility with older runtimes</li></ul>"
+          "answer": "<p>CodeGlyphX targets multiple frameworks for maximum compatibility:</p><ul><li><strong>.NET 10.0</strong> - Full support with AOT and trimming</li><li><strong>.NET Framework 4.7.2</strong> - For legacy Windows applications</li><li><strong>.NET Standard 2.0</strong> - For cross-platform compatibility with older runtimes</li></ul>"
         },
         {
           "id": "is-it-free",
@@ -23,7 +23,7 @@
         {
           "id": "zero-dependencies",
           "question": "What does \"zero dependencies\" mean?",
-          "answer": "<p>On .NET 8.0+, CodeGlyphX has no external NuGet package dependencies beyond the runtime itself. It includes its own PNG encoder, image processing, and all encoding algorithms. This means smaller deployment size, no version conflicts, and no transitive dependency chains.</p><p><em>Note: .NET Standard 2.0 and .NET Framework 4.7.2 targets include System.Memory for Span&lt;T&gt; support.</em></p>"
+          "answer": "<p>On .NET 10.0+, CodeGlyphX has no external NuGet package dependencies beyond the runtime itself. It includes its own PNG encoder, image processing, and all encoding algorithms. This means smaller deployment size, no version conflicts, and no transitive dependency chains.</p><p><em>Note: .NET Standard 2.0 and .NET Framework 4.7.2 targets include System.Memory for Span&lt;T&gt; support.</em></p>"
         }
       ]
     },
@@ -33,17 +33,17 @@
         {
           "id": "aot-compatible",
           "question": "Does CodeGlyphX work with Native AOT?",
-          "answer": "<p>Yes. On .NET 8.0 and .NET 10.0, CodeGlyphX is fully compatible with Native AOT compilation. It uses no reflection, no dynamic code generation, and no runtime IL emission. You can publish AOT-compiled applications that use CodeGlyphX without any warnings or runtime issues.</p>"
+          "answer": "<p>Yes. On .NET 10.0, CodeGlyphX is fully compatible with Native AOT compilation. It uses no reflection, no dynamic code generation, and no runtime IL emission. You can publish AOT-compiled applications that use CodeGlyphX without any warnings or runtime issues.</p>"
         },
         {
           "id": "trimming-safe",
           "question": "Is it trimming-safe?",
-          "answer": "<p>Yes. On .NET 8.0+, CodeGlyphX is annotated for full trimming compatibility. When you publish with <code>PublishTrimmed=true</code>, the linker can safely remove unused code paths without breaking functionality. No <code>TrimmerRootAssembly</code> workarounds needed.</p>"
+          "answer": "<p>Yes. On .NET 10.0+, CodeGlyphX is annotated for full trimming compatibility. When you publish with <code>PublishTrimmed=true</code>, the linker can safely remove unused code paths without breaking functionality. No <code>TrimmerRootAssembly</code> workarounds needed.</p>"
         },
         {
           "id": "single-file",
           "question": "Can I use it in single-file deployments?",
-          "answer": "<p>Yes. On .NET 8.0+, CodeGlyphX works perfectly with <code>PublishSingleFile=true</code>. Since it has no native dependencies or satellite assemblies, your entire application including QR generation can be a single executable file.</p>"
+          "answer": "<p>Yes. On .NET 10.0+, CodeGlyphX works perfectly with <code>PublishSingleFile=true</code>. Since it has no native dependencies or satellite assemblies, your entire application including QR generation can be a single executable file.</p>"
         }
       ]
     },
@@ -113,7 +113,7 @@
         {
           "id": "memory",
           "question": "What about memory usage?",
-          "answer": "<p>On .NET 8.0+, CodeGlyphX uses <code>Span&lt;T&gt;</code> and <code>Memory&lt;T&gt;</code> to minimize allocations where possible. The library is designed to be efficient for both single-use and batch processing scenarios.</p>"
+          "answer": "<p>On .NET 10.0+, CodeGlyphX uses <code>Span&lt;T&gt;</code> and <code>Memory&lt;T&gt;</code> to minimize allocations where possible. The library is designed to be efficient for both single-use and batch processing scenarios.</p>"
         }
       ]
     },

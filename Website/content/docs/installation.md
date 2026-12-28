@@ -40,7 +40,7 @@ Add the following to your `.csproj` file:
 
 ## Supported Frameworks
 
-- **.NET 8.0 and .NET 10.0** - Full QR pixel pipeline, no runtime package dependencies
+- **.NET 10.0** - Full QR pixel pipeline, no runtime package dependencies
 - **.NET Standard 2.0** - Legacy-compatible libraries with managed QR image fallback
 - **.NET Framework 4.7.2+** - Legacy applications with managed QR image fallback
 
@@ -50,7 +50,7 @@ NuGet resolves `System.Memory` and `System.Text.Encoding.CodePages` automaticall
 
 Most features are available across all targets. Modern targets have the full QR pixel pipeline; legacy targets use a less capable fallback intended for clean, generated QR images.
 
-| Feature | net8.0+ | net472 / netstandard2.0 |
+| Feature | net10.0+ | net472 / netstandard2.0 |
 | --- | --- | --- |
 | Encode (QR/Micro QR + 1D/2D) | Yes | Yes |
 | Decode from module grids (BitMatrix) | Yes | Yes |
@@ -65,4 +65,4 @@ Most features are available across all targets. Modern targets have the full QR 
 
 Check capabilities at runtime with `CodeGlyphXFeatures.SupportsQrPixelDecode`, `SupportsQrPixelDecodeFallback`, `SupportsQrPixelDebug` and `SupportsSpanPixelPipeline`. `SupportsSpanPixelPipeline` describes the fast pixel pipeline, rather than every API that accepts a Span.
 
-**Choosing a target:** use `net8.0` or newer for screenshots, styled QR images, pixel debug tools and maximum throughput. Use `net472` or `netstandard2.0` for legacy applications, and qualify their clean-image fallback against the images your application receives.
+**Choosing a target:** use `net10.0` or newer for screenshots, styled QR images, pixel debug tools and maximum throughput. Use `net472` or `netstandard2.0` for legacy applications, and qualify their clean-image fallback against the images your application receives.
