@@ -12,7 +12,7 @@ namespace CodeGlyphX.Benchmarks;
 [IterationCount(3)]
 [InvocationCount(1)]
 #else
-[SimpleJob(RuntimeMoniker.Net80)]
+[SimpleJob(RuntimeMoniker.Net10_0)]
 #endif
 [MemoryDiagnoser]
 [RankColumn]

@@ -12,9 +12,9 @@ using Barcoder.Pdf417;
 namespace CodeGlyphX.Benchmarks;
 
 #if BENCH_QUICK
-[SimpleJob(RuntimeMoniker.Net80, warmupCount: 1, iterationCount: 3, invocationCount: 1)]
+[SimpleJob(RuntimeMoniker.Net10_0, warmupCount: 1, iterationCount: 3, invocationCount: 1)]
 #else
-[SimpleJob(RuntimeMoniker.Net80)]
+[SimpleJob(RuntimeMoniker.Net10_0)]
 #endif
 [MemoryDiagnoser]
 [RankColumn]
