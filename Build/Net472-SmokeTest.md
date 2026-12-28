@@ -12,7 +12,7 @@ dotnet build .\CodeGlyphX\CodeGlyphX.csproj -c Release -f net472
 
 ## 2) Sanity-check the fallback via tests (fast)
 
-These run on net8 but force the fallback path:
+These run on net10.0 but force the fallback path:
 
 ```powershell
 dotnet test .\CodeGlyphX.Tests\CodeGlyphX.Tests.csproj -c Release -f net10.0 --filter "FullyQualifiedName~QrImageDecoderFallbackTests"

@@ -137,7 +137,7 @@ if (QrImageDecoder.TryDecodeImage(imageBytes, out var result))
             </ul>
 
             <h2>Feature Availability</h2>
-            <p>Most features are available across all targets, but the QR pixel pipeline and Span-based APIs are net8+ only.</p>
+            <p>Most features are available across all targets, but the QR pixel pipeline and Span-based APIs are net10.0+ only.</p>
             <table style="width: 100%; border-collapse: collapse; margin: 1rem 0;">
                 <thead>
                     <tr style="border-bottom: 1px solid var(--border);">
@@ -184,10 +184,10 @@ if (QrImageDecoder.TryDecodeImage(imageBytes, out var result))
                     </tr>
                 </tbody>
             </table>
-            <p class="text-muted">QR pixel decode APIs are net8+ only (e.g., <code>QrImageDecoder.TryDecodeImage(...)</code> and <code>QrDecoder.TryDecode(...)</code> from pixels).</p>
+            <p class="text-muted">QR pixel decode APIs are net10.0+ only (e.g., <code>QrImageDecoder.TryDecodeImage(...)</code> and <code>QrDecoder.TryDecode(...)</code> from pixels).</p>
             <p class="text-muted">You can check capabilities at runtime via <code>CodeGlyphXFeatures</code> (for example, <code>SupportsQrPixelDecode</code> and <code>SupportsQrPixelDebug</code>).</p>
             <h3>net472 parity and guidance</h3>
-            <p class="text-muted">On <code>net472</code> and <code>netstandard2.0</code>, all encoders, payload helpers, renderers, and module-grid decoders behave the same as net8+. The main intentional gaps are QR pixel decode, QR pixel debug rendering, and Span-based overloads.</p>
+            <p class="text-muted">On <code>net472</code> and <code>netstandard2.0</code>, all encoders, payload helpers, renderers, and module-grid decoders behave the same as net10.0+. The main intentional gaps are QR pixel decode, QR pixel debug rendering, and Span-based overloads.</p>
             <pre class="code-block">if (CodeGlyphXFeatures.SupportsQrPixelDecode &&
     QrImageDecoder.TryDecodeImage(bytes, QrPixelDecodeOptions.Screen(), out var decoded))
 {
@@ -195,7 +195,7 @@ if (QrImageDecoder.TryDecodeImage(imageBytes, out var result))
 }
 else
 {
-    // net472 fallback: decode from module grids or use a net8+ worker.
+    // net472 fallback: decode from module grids or use a net10.0+ worker.
 }</pre>
             <p class="text-muted"><strong>Choosing a target:</strong> pick <code>net10.0+</code> for QR image decoding, pixel debug tools, Span APIs, and maximum throughput. Pick <code>net472</code>/<code>netstandard2.0</code> for legacy apps that only need encoding, rendering, and module-grid decode.</p>
         </section>
