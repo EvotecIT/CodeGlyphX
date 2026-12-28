@@ -137,7 +137,7 @@ if (QrImageDecoder.TryDecodeImage(imageBytes, out var result))
             </ul>
 
             <h2>Feature Availability</h2>
-            <p>Most features are available across all targets, but the QR pixel pipeline and Span-based APIs are net10.0+ only.</p>
+            <p>Most features are available across all targets, but the full QR pixel pipeline needs net10.0 or later.</p>
             <table style="width: 100%; border-collapse: collapse; margin: 1rem 0;">
                 <thead>
                     <tr style="border-bottom: 1px solid var(--border);">
@@ -168,9 +168,9 @@ if (QrImageDecoder.TryDecodeImage(imageBytes, out var result))
                         <td style="padding: 0.75rem;">Yes</td>
                     </tr>
                     <tr style="border-bottom: 1px solid var(--border);">
-                        <td style="padding: 0.75rem;">QR pixel decode from raw pixels / screenshots</td>
+                        <td style="padding: 0.75rem;">QR decode from images and raw pixels</td>
                         <td style="padding: 0.75rem;">Yes</td>
-                        <td style="padding: 0.75rem;">No (returns false)</td>
+                        <td style="padding: 0.75rem;">Clean, generated images only</td>
                     </tr>
                     <tr style="border-bottom: 1px solid var(--border);">
                         <td style="padding: 0.75rem;">QR pixel debug rendering</td>
@@ -180,24 +180,23 @@ if (QrImageDecoder.TryDecodeImage(imageBytes, out var result))
                     <tr>
                         <td style="padding: 0.75rem;">Span-based overloads</td>
                         <td style="padding: 0.75rem;">Yes</td>
-                        <td style="padding: 0.75rem;">No (byte[] only)</td>
+                        <td style="padding: 0.75rem;">Some</td>
                     </tr>
                 </tbody>
             </table>
-            <p class="text-muted">QR pixel decode APIs are net10.0+ only (e.g., <code>QrImageDecoder.TryDecodeImage(...)</code> and <code>QrDecoder.TryDecode(...)</code> from pixels).</p>
-            <p class="text-muted">You can check capabilities at runtime via <code>CodeGlyphXFeatures</code> (for example, <code>SupportsQrPixelDecode</code> and <code>SupportsQrPixelDebug</code>).</p>
+            <p class="text-muted"><code>QrImageDecoder.TryDecodeImage(...)</code> works on every target. On <code>net472</code> and <code>netstandard2.0</code> it uses a simpler decoder for clean, generated images. Apps on .NET versions before 10 get the <code>netstandard2.0</code> build. Use net10.0 or later for screenshots, photos and stylized codes.</p>
+            <p class="text-muted">You can check capabilities at runtime via <code>CodeGlyphXFeatures</code> (for example, <code>SupportsQrPixelDecode</code>, <code>SupportsQrPixelDecodeFallback</code> and <code>SupportsQrPixelDebug</code>).</p>
             <h3>net472 parity and guidance</h3>
-            <p class="text-muted">On <code>net472</code> and <code>netstandard2.0</code>, all encoders, payload helpers, renderers, and module-grid decoders behave the same as net10.0+. The main intentional gaps are QR pixel decode, QR pixel debug rendering, and Span-based overloads.</p>
-            <pre class="code-block">if (CodeGlyphXFeatures.SupportsQrPixelDecode &&
-    QrImageDecoder.TryDecodeImage(bytes, QrPixelDecodeOptions.Screen(), out var decoded))
+            <p class="text-muted">On <code>net472</code> and <code>netstandard2.0</code>, all encoders, payload helpers, renderers, and module-grid decoders behave the same as net10.0+. The main gaps are QR decoding from screenshots and photos, QR pixel debug rendering, and some Span-based overloads.</p>
+            <pre class="code-block">if (QrImageDecoder.TryDecodeImage(bytes, QrPixelDecodeOptions.Screen(), out var decoded))
 {
     Console.WriteLine(decoded.Text);
 }
-else
+else if (!CodeGlyphXFeatures.SupportsQrPixelDecode)
 {
-    // net472 fallback: decode from module grids or use a net10.0+ worker.
+    // The simpler decoder found nothing. A net10.0+ worker may still read this image.
 }</pre>
-            <p class="text-muted"><strong>Choosing a target:</strong> pick <code>net10.0+</code> for QR image decoding, pixel debug tools, Span APIs, and maximum throughput. Pick <code>net472</code>/<code>netstandard2.0</code> for legacy apps that only need encoding, rendering, and module-grid decode.</p>
+            <p class="text-muted"><strong>Choosing a target:</strong> pick <code>net10.0+</code> for QR image decoding, pixel debug tools, Span APIs, and maximum throughput. Pick <code>net472</code>/<code>netstandard2.0</code> for older apps that need encoding, rendering, module-grid decode, and QR decoding from clean images.</p>
         </section>
 
         <section id="quickstart">
